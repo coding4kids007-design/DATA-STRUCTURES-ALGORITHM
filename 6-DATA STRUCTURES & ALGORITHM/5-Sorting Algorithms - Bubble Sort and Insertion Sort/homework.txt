@@ -1,0 +1,50 @@
+Additional Practice
+
+Practice 1: The "Descending" Sorter
+
+Task: Modify the standard Bubble Sort algorithm to sort numbers from largest to smallest (Descending Order).
+
+Input: [64, 34, 25, 12, 22, 11, 90]
+Logic Hint (Give if needed)
+In standard Bubble Sort, we swap if arr[j] > arr[j+1] (pushing large items to the end).
+Change the condition to swap if arr[j] < arr[j+1] (pushing small items to the end).
+Goal: Output should be [90, 64, 34, 25, 22, 12, 11].
+Practice 2: Sort by String Length
+
+Task: Use Insertion Sort to sort a list of words based on their length (shortest word first), not alphabetical order.
+
+Input: ["apple", "kiwi", "banana", "pie", "date"]
+Logic Hint (Give if needed):
+Use the Insertion Sort structure.
+Instead of comparing the strings directly (key < arr[j]), compare their lengths: len(key) < len(arr[j]).
+Goal: Output: ['pie', 'kiwi', 'date', 'apple', 'banana'].
+Practice 3: The "Almost Sorted" Optimization
+
+Task: Optimize Bubble Sort to stop early if the list is already sorted.
+
+Input: [1, 2, 3, 4, 5] (Already sorted).
+Problem: Standard Bubble Sort will still run through all passes ($O(N^2)$), which is wasteful.
+Logic Hint (Give if needed):
+Create a flag swapped = False at the start of the outer loop.
+If a swap happens inside the inner loop, set swapped = True.
+If the inner loop finishes and swapped is still False, break the outer loop immediately.
+Goal: Add a print statement "Stopped early!" to prove it works on a sorted list.
+Practice 4: Sort Last Digit
+
+Task: Sort a list of integers based only on their last digit.
+
+Input: [15, 32, 59, 21, 48]
+Logic Hint (Give if needed):
+Use Bubble Sort or Insertion Sort.
+Comparison logic: Instead of a > b, check (a % 10) > (b % 10).
+Goal: The sorted order should be based on [5, 2, 9, 1, 8] -> Result: [21, 32, 15, 48, 59].
+Practice 5: The Speed Test (Bubble vs. Insertion)
+
+Task: Compare which algorithm is faster on a semi-random list.
+
+Setup: Create a list of 1000 random numbers. Make a copy so both sort the same data.
+Measurement:
+Import time.
+Record start/end time for Bubble Sort on List A.
+Record start/end time for Insertion Sort on List B.
+Goal: Print both times. Insertion Sort is generally faster for smaller or partially sorted lists—see if your results confirm this!

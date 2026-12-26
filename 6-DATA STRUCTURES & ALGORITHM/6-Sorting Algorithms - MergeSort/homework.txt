@@ -1,0 +1,47 @@
+Additional Practice
+
+Practice 1: The "Descending" Merge Sort
+
+Task: Modify the standard Merge Sort algorithm to sort numbers from largest to smallest (Descending Order).
+
+Input: [38, 27, 43, 3, 9, 82, 10]
+Logic Hint (Give if Needed):
+In the merge function, the standard condition is if L[i] < R[j].
+Change this condition to if L[i] > R[j] so that larger numbers are placed into the main array first.
+Goal: Output should be [82, 43, 38, 27, 10, 9, 3].
+Practice 2: Sort Words by Length
+
+Task: Use Merge Sort to arrange a list of words based on their length (shortest first).
+
+Input: ["elephant", "cat", "dog", "hippopotamus", "ant"]
+Logic Hint (Give if Needed):
+Instead of comparing the string values directly, compare their lengths: len(L[i]) < len(R[j]).
+Goal: Output: ['cat', 'dog', 'ant', 'elephant', 'hippopotamus'] (Note: 'cat', 'dog', 'ant' might be in any relative order depending on stability, which is fine).
+Practice 3: Merge Two Sorted Lists
+
+Task: Write just the merge function logic (without the full recursion) to combine two already sorted lists into one big sorted list.
+
+Input: List A = [1, 3, 5], List B = [2, 4, 6].
+Logic Hint (Give if Needed):
+Use two pointers (i for A, j for B).
+Compare A[i] vs B[j]. Append the smaller one to a new list C.
+Repeat until one list is empty, then add the remaining elements.
+Goal: Output: [1, 2, 3, 4, 5, 6].
+Practice 4: Count the Steps (Recursion Trace)
+
+Task: Add a print statement inside the mergeSort function to visualize how many times it divides.
+
+Input: [10, 20, 30, 40, 50]
+Logic Hint (Give if Needed):
+At the start of the mergeSort function, add: print("Splitting:", arr).
+At the end (after merging), add: print("Merging:", arr).
+Goal: Run the code and observe the output to see the tree structure of the process.
+Practice 5: Sort Only Even Numbers
+
+Task: Filter a list to keep only even numbers, then sort them using Merge Sort.
+
+Input: [15, 2, 43, 8, 1, 6, 99]
+Logic Hint (Give if Needed):
+First, create a new list containing only even numbers: evens = [x for x in arr if x % 2 == 0].
+Pass this new list to your mergeSort function.
+Goal: Output: [2, 6, 8].

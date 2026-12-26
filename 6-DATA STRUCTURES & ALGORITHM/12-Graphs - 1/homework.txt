@@ -1,0 +1,52 @@
+Additional Practice
+
+Practice 1: Count the Neighbors
+
+Task: Create a function that takes a graph and a specific node, and returns the number of neighbors (degree) that node has.
+
+Input: A graph with 5 nodes. Check neighbors for Node 2.
+Goal: If Node 2 is connected to 1 and 3, output: 2.
+Logic (Give If Needed):
+Access the adjacency list for the specific node index: len(graph.adj[node_index]).
+This length represents the number of direct connections (edges).
+Practice 2: Find Isolated Nodes
+
+Task: Write a function to identify nodes that have no connections (edges) to any other node.
+
+Input: A graph where some nodes might not be connected.
+Goal: Output a list of isolated nodes, e.g., [4].
+Logic (Give If Needed):
+Loop through all nodes in the graph (from 0 to n-1).
+Check if the adjacency list for that node is empty: if len(self.adj[i]) == 0.
+If true, add that node to a result list.
+Practice 3: Check Connectivity (Path Existence)
+
+Task: Use BFS to check if there is a path between a start_node and an end_node.
+
+Input: Graph, Start=0, End=3.
+Goal: True if connected, False if impossible to reach.
+Logic (Give If Needed):
+Run BFS starting from start_node.
+During the traversal, if you encounter end_node, return True.
+If the queue becomes empty and you haven't found end_node, return False.
+Practice 4: Level Order Printer
+
+Task: Modify the BFS function to print nodes level by level (e.g., "Level 0: 0", "Level 1: 1, 2").
+
+Input: A graph structure.
+Goal: Visualize the distance from the source.
+Logic (Give If Needed):
+Instead of a simple queue, store pairs in the queue: (node, level).
+Start with queue.append((source, 0)).
+When popping (u, lvl), print it.
+When adding neighbors, push them as (v, lvl + 1).
+Practice 5: Bidirectional Edges (Undirected Graph)
+
+Task: Modify the createEdge function to ensure that if a connection exists from A to B, it also exists from B to A (making it an undirected graph).
+
+Input: createEdge(1, 2)
+Goal: Output adjacency list showing 1 -> [2] and 2 -> [1].
+Logic (Give If Needed):
+Current code likely does adj[x].appendYes.
+Add the reverse line immediately after: adj[y].append(x).
+(Note: The class activity image shows this is already done, so the task here is to verify/ensure it works for all added edges and perhaps print the adjacency list to prove it).

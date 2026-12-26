@@ -1,0 +1,54 @@
+Additional Practice
+
+Practice 1: Find the Largest Connected Component
+
+Task: Instead of just counting the connected components, find out which one has the most nodes.
+
+Input: A graph with separate groups: Group A (0-1-2), Group B (3-4).
+Goal: Output: 3 (size of Group A).
+Logic (Give If Needed):
+In your main loop where you count components, create a temporary list to store nodes for the current DFS call.
+Modify DFS_Util to append the current node to this list.
+After DFS_Util returns, check len(temp_list). Keep track of the maximum length found so far.
+Practice 2: Is it a Tree?
+
+Task: Check if a given graph is a valid Tree. A graph is a tree if it is fully connected and has no cycles.
+
+Input: A graph structure.
+Goal: True for 0-1, 0-2. False for 0-1, 1-2, 2-0 (Cycle).
+Logic (Give If Needed):
+Run your "Connected Components" logic. If count > 1, return False (disconnected).
+Run your "Cycle Detection" logic. If isCyclic() is True, return False.
+If connected and no cycles, return True.
+Practice 3: Detect Cycle in Undirected Graph
+
+Task: The class activity covered Directed cycles. Adapt the logic to detect a cycle in an Undirected graph.
+
+Input: Edges (0,1), (1,2), (2,0).
+Goal: True if a "triangle" or loop exists.
+Logic (Give If Needed):
+In an undirected graph, A-B implies B-A.
+When visiting neighbors of u:
+If v is visited AND v is not the parent of u, then a cycle exists.
+You need to pass parent in your recursive DFS function.
+Practice 4: List All Nodes in a Cycle
+
+Task: If a cycle is found, print the nodes that form that cycle.
+
+Input: A directed graph 0->1->2->0.
+Goal: "Cycle detected involving 2 and 0".
+Logic (Give If Needed):
+Use the recStack (recursion stack) from the class activity.
+When recStack[neighbor] is found to be True, it means you hit a cycle.
+At that moment, the current recursion stack contains the path leading to the cycle. You can print the current node and the neighbor to indicate where the cycle closes.
+Practice 5: Safe Nodes (No Cycle Path)
+
+Task: Find all nodes that are not part of any cycle and do not lead to a cycle.
+
+Input: 0->1 (Safe), 2->3->2 (Cycle).
+Goal: Output: [0, 1].
+Logic (Give If Needed):
+Run the cycle detection.
+Maintain a safe array.
+If a DFS path finishes without hitting a back-edge (cycle), mark those nodes as safe.
+If a node is part of a cycle, it is unsafe.

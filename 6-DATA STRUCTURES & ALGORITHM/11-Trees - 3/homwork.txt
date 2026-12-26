@@ -1,0 +1,70 @@
+Additional Practice
+
+Practice 1: Delete a Leaf Node
+
+Task: Create a function to delete a node that has no children (a leaf node).
+
+Input: A BST rooted at root and a target value key (e.g., Delete 2 from a tree where 2 is a leaf).
+Goal: Tree: 5 -> (Left: 2, Right: 8). Delete(2). Output: 5 -> (Left: None, Right: 8).
+Logic (Give If Needed):
+Search for the node using standard BST search recursion.
+When root.data == key:
+Check if root.left is None and root.right is None.
+If true, simply return None. This removes the link from the parent to this node.
+Practice 2: Delete a Node with One Child
+
+Task: Create a function to delete a node that has exactly one child.
+
+Input: A BST rooted at root and a target key.
+Goal: Tree: 10 -> Right: 20 -> Right: 30. Delete(20). Output: 10 -> Right: 30.
+Logic (Give If Needed):
+Find the target node.
+Check if it has only a left child (root.right is None) OR only a right child (root.left is None).
+If only left: return root.left. (The parent will now point to the grandchild).
+If only right: return root.right.
+Practice 3: Delete the Root (Two Children Case)
+
+Task: Delete the Root Node of a BST that has both left and right children using the Inorder Successor.
+
+Input: A BST rooted at root (e.g., Root=50, Left=30, Right=70).
+Goal: Verify the BST structure is maintained after replacing the root.
+Logic (Give If Needed):
+Since Root has two children, find the Inorder Successor (smallest value in the Right Subtree).
+Copy the Successor's value to the Root: root.data = successor.data.
+Recursively delete the Successor node from the right subtree: root.right = delete(root.right, successor.data).
+
+
+
+
+Practice 4: Delete All Occurrences (Challenge)
+
+Task: In a BST where duplicates are allowed (e.g., on the left), write a function to delete all instances of a specific value.
+
+Input: A BST with values [10, 5, 10, 15]. Target 10.
+Goal: Tree should have no nodes with the value 10.
+Logic (Give If Needed):
+Call the delete function in a loop or recursively until the search function returns False or None.
+Alternatively, modify the search logic: If root.data == key, delete it, and then immediately try to delete key again from the modified tree.
+ 
+
+Practice 5: The "Menu" Manager
+
+Task: Create a full menu-driven console app to manage a BST interactively.
+
+UI:
+Plaintext
+1. Insert Number
+
+2. Delete Number
+
+3. Show Tree (Inorder)
+
+4. Exit
+
+
+Goal: Insert 50, 30, 20, 40, 70. Delete 30. Print Inorder to confirm it reads 20, 40, 50, 70.
+Logic (Give If Needed):
+Use a while True loop.
+If choice == 1: Accept input, call insert().
+If choice == 2: Accept input, call delete().
+If choice == 3: Call inorder(root).

@@ -1,0 +1,50 @@
+Additional Practice 
+
+Practice 1: Count Connected Components
+
+Task: In a graph where some nodes might be disconnected from others, find out how many separate "islands" or groups of nodes exist.
+
+Input: A graph where nodes 0-1 are connected, and nodes 2-3 are connected, but there is no link between 1 and 2.
+Logic (Give If Needed):
+Initialize a visited array with False.
+Loop through every node from 0 to n-1.
+If a node is not visited:
+Increment a counter variable.
+Call DFS(node) immediately. This will mark the entire "island" connected to that node as visited.
+Continue the loop. The number of times you had to manually start DFS is the number of connected components.
+Practice 2: Is the Graph Fully Connected?
+
+Task: Check if every node in the graph can be reached if we start traversing from Node 0.
+
+Input: A graph structure.
+Logic (Give If Needed):
+Run the standard DFS(0) function once.
+After the DFS finishes, iterate through the visited array.
+If you find any False value in the array, it means that node was unreachable. Return False. Otherwise, return True.
+Practice 3: Count Reachable Nodes
+
+Task: Given a specific starting node, count exactly how many other nodes can be reached from it.
+
+Input: Start Node = 0.
+Logic (Give If Needed):
+Run DFS(source).
+The function returns a list of visited nodes (result).
+Calculate the length of this list: len(result). This is the count of reachable nodes.
+Practice 4: Detect a Cycle (Undirected)
+
+Task: Check if the graph contains a loop (e.g., A connected to B, B connected to C, C connected back to A).
+
+Input: Graph edges: (0,1), (1,2), (2,0).
+Logic (Give If Needed):
+Modify the DFS function to accept a parent parameter.
+For every neighbor of the current node:
+If the neighbor is visited AND the neighbor is not the parent of the current node, then a back-edge (cycle) exists. Return True.
+Practice 5: Find a Path to Target
+
+Task: Instead of traversing the whole graph, stop as soon as a specific target node is found and print "Target Found".
+
+Input: Source=0, Target=3.
+Logic (Give If Needed):
+Add a target parameter to your DFS utility function.
+Inside the recursive logic, check: if node == target: return True.
+If the loop ends without finding the target, return False.

@@ -1,0 +1,55 @@
+Additional Practice
+
+Practice 1: Find the Minimum Value in a BST
+
+Task: Create a function to find the smallest number in a Binary Search Tree.
+
+Input: A BST rooted at root (e.g., Root=10, Left=5, Right=15, LeftLeft=2).
+Goal: Output: 2.
+Logic (Give If Needed):
+In a BST, the smallest value is always in the leftmost node.
+Loop: While root.left is not None, move root to root.left.
+Return root.data when the loop ends.
+Practice 2: Find the Maximum Value in a BST
+
+Task: Create a function to find the largest number in a Binary Search Tree.
+
+Input: A BST rooted at root.
+Goal: Output: The largest number in the tree.
+Logic (Give If Needed):
+In a BST, the largest value is always in the rightmost node.
+Loop: While root.right is not None, move root to root.right.
+Return root.data.
+ 
+
+Practice 3: Sum of Leaf Nodes
+
+Task: Calculate the sum of only the leaf nodes (nodes with no children) in a BST.
+
+Input: A BST structure.
+Goal: Sum of all nodes at the bottom of the tree.
+Logic (Give If Needed):
+Base Case: If root is None, return 0.
+Leaf Check: If root.left is None AND root.right is None, return root.data.
+Recursive Step: Return sum_leaves(root.left) + sum_leaves(root.right).
+Practice 4: Print Even Numbers in Order
+
+Task: Perform an Inorder Traversal but only print the even numbers.
+
+Input: A BST with mixed integers.
+Goal: Output: 2, 4, 6, 8, 10 (sorted evens).
+Logic (Give If Needed):
+Perform standard Inorder Traversal (Left -> Root -> Right).
+Before printing root.data, check if root.data % 2 == 0.
+This will print even numbers in ascending order because it's a BST.
+Practice 5: Check if Valid BST
+
+Task: Write a function to check if a binary tree follows the BST rules (Left < Root < Right).
+
+Input: A tree root.
+Goal: True if valid, False if any node violates the order.
+Logic (Give If Needed):
+Create a helper function is_bst(node, min_val, max_val).
+Base Case: If node is None, return True.
+Check: If node.data is NOT between min_val and max_val, return False.
+Recursive Step: Check Left subtree (max becomes node.data) AND Right subtree (min becomes node.data).

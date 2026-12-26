@@ -1,0 +1,53 @@
+Additional Practice
+
+Practice  1: The Rocket Countdown
+
+Task: Create a recursive function that counts down from a number to 0, then prints "Blast off!".
+
+Function Name: countdownNo
+Logic  Hint (Give if needed):
+Base Case: If n <= 0, print "Blast off!" and return.
+Recursive Step: Print n, then return countdown(n - 1).
+Goal: Call countdown(5) and see the numbers 5, 4, 3, 2, 1 printed vertically.
+Practice  2: Sum of Digits
+
+Task: Calculate the sum of all digits in a number (e.g., 123 -> 1 + 2 + 3 = 6).
+
+Function Name: sum_digitsNo
+Logic  Hint (Give if needed):
+Base Case: If n == 0, return 0.
+Recursive Step: Return (n % 10) + sum_digits(n // 10).
+Hint: n % 10 gives the last digit. n // 10 removes the last digit.
+Goal: Call sum_digits(456) and print the result (15).
+Practice  3: String Reverser
+
+Task: Reverse a string using recursion (without using the [::-1] shortcut).
+
+Function Name: reverse_string(s)
+Logic  Hint (Give if needed):
+Base Case: If the string is empty (len(s) == 0), return "".
+Recursive Step: Return the last character + reverse_string(rest of string).
+Code Hint: return s[-1] + reverse_string(s[:-1])
+Goal: Input "Python", Output "nohtyP".
+Practice  4: List Summation
+
+Task: Find the sum of all numbers in a list using recursion.
+
+Function Name: list_sum(numbers)
+Logic  Hint (Give if needed):
+Base Case: If the list is empty (len(numbers) == 0), return 0.
+Recursive Step: Return numbers[0] + list_sum(numbers[1:]).
+Concept: Add the first number to the sum of the rest of the list.
+Goal: Pass [10, 20, 30] and get 60.
+ 
+
+Practice 5: The Palindrome Checker (Challenging)
+
+Task: Check if a word reads the same forwards and backwards (e.g., "racecar", "madam").
+
+Function Name: is_palindrome(word)
+Logic  Hint (Give if needed):
+Base Case 1: If string length is 0 or 1, return True (it is a palindrome).
+Base Case 2: If first char word[0] != last char word[-1], return False.
+Recursive Step: Return is_palindrome(word[1:-1]) (Check the middle part of the word).
+Goal: Test with "hello" (False) and "level" (True).

@@ -1,0 +1,63 @@
+Additional Practice
+
+Practice 1: The Print Job Simulator
+
+Task: Simulate a printer queue where documents are printed in the order they were sent.
+
+Input: List of documents: ["Doc1", "Doc2", "Doc3"].
+Goal: Add Doc1, Doc2, Doc3. Output: Printing Doc1... Printing Doc2... Printing Doc3…
+Logic (Give If Needed):
+Create an empty list print_queue.
+Enqueue: Add documents to the end of the list using append().
+Process: Loop while the queue is not empty. Print "Printing [Document Name]..." and remove it from the front using pop(0).
+ 
+
+Practice 2: The Ticket Counter
+
+Task: Manage a line of people buying tickets.
+
+Setup: A queue of people ["Alice", "Bob", "Charlie"].
+Goal: Show the order in which people are served.
+Logic (Give If Needed):
+New Arrival: A new person ("David") joins the line. Add them to the queue.
+Serve: The person at the front buys a ticket and leaves. Remove them from the queue and print "[Name] bought a ticket."
+Repeat until the line is empty.
+ 
+
+Practice 3: Hot Potato Game (Circular Queue Logic)
+
+Task: Simulate a game where a "hot potato" is passed around, and every 3rd person is eliminated.
+
+Input: List of players ["A", "B", "C", "D", "E"].
+Goal: Find out who wins if the potato is passed 2 times before elimination.
+Logic (Give If Needed):
+Treat the list as a queue.
+For num times (e.g., 2 passes), remove the person from the front and add them to the back (enqueue(dequeue())).
+The person at the front after num passes is "out" (dequeue permanently).
+Repeat until 1 winner remains.
+ 
+
+Practice 4: Reverse First K Elements
+
+Task: Reverse the order of the first K elements in a queue, leaving the rest unchanged.
+
+Input: Queue [10, 20, 30, 40, 50], K = 3.
+Goal: Output: [30, 20, 10, 40, 50].
+Logic (Give If Needed):
+Dequeue the first K elements and push them onto a Stack.
+Pop elements from the Stack and Enqueue them back into the Queue.
+Dequeue the remaining (N - K) elements and immediately Enqueue them again (to move them to the back).
+ 
+
+Practice 5: Binary Number Generator
+
+Task: Generate binary numbers from 1 to N using a Queue.
+
+Input: N = 5
+Goal: Output: 1, 10, 11, 100, 101.
+Logic (Give If Needed):
+Start with a queue containing string "1".
+Loop N times:
+Dequeue the front element s. Print it.
+Append "0" to s and Enqueue it (s + "0").
+Append "1" to s and Enqueue it (s + "1").

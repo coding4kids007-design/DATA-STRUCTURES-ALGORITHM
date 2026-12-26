@@ -1,0 +1,52 @@
+Additional Practice
+
+Practice 1: Count the Nodes
+
+Task: Create a function to count the total number of nodes present in a given tree.
+
+Input: A tree with a root node (e.g., Root=10, Left=5, Right=15).
+Goal: Output: 3.
+Logic (Give If Needed):
+Base Case: If root is None, return 0.
+Recursive Step: Return 1 + count_nodes(root.left) + count_nodes(root.right). This adds the current node (1) to the total nodes found in the left and right subtrees.
+Practice 2: Find the Maximum Value
+
+Task: Find the largest integer value stored in a binary tree.
+
+Input: A tree with various integer values (e.g., 10, 20, 5).
+Goal: Output: 20.
+Logic (Give If Needed):
+Base Case: If root is None, return a very small number (e.g., -1000).
+Recursive Step: Find the max in the left child and the max in the right child.
+Compare root.data, left_max, and right_max and return the highest of the three.
+Practice 3: Sum of All Nodes
+
+Task: Calculate the sum of the values of all nodes in the tree.
+
+Input: A tree with values (e.g., 10, 5, 15).
+Goal: Output: 30.
+Logic (Give If Needed):
+Base Case: If root is None, return 0.
+Recursive Step: Return root.data + sum_nodes(root.left) + sum_nodes(root.right).
+Practice 4: Search for a Value
+
+Task: Check if a specific value exists in the tree.
+
+Input: A tree and a target value key (e.g., Search for 5).
+Goal: Search(5) -> True. Search(100) -> False.
+Logic (Give If Needed):
+Base Case 1: If root is None, return False.
+Base Case 2: If root.data == key, return True.
+Recursive Step: Return search(root.left) or search(root.right).
+ 
+
+Practice 5: Height of the Tree
+
+Task: Find the height (or depth) of the tree (the number of edges on the longest path from root to leaf).
+
+Input: A tree structure.
+Goal: Root -> Left -> LeftLeft. Output: 2 (edges).
+Logic (Give If Needed):
+Base Case: If root is None, return -1.
+Recursive Step: Calculate height of left subtree and right subtree.
+Return 1 + max(left_height, right_height).
